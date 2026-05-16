@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore Firebase service account (if present)
+        if: secrets.FIREBASE_SERVICE_ACCOUNT != ''
+        run: |
+          echo "Restoring Firebase service account into config/firebase-service-account.json"
+          mkdir -p config
+          echo "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > config/firebase-service-account.json
+
+      - name: Start relay server
+        run: |
+          nohup node server.cjs > server.log 2>&1 &
+          sleep 2
+
+      - name: Run relay test
+        run: npm run test-relay
+
+      - name: Upload server log (for debugging)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: server.log

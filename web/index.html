@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws: wss:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>CipherNode</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div>
+          <p class="eyebrow">Secure Messaging</p>
+          <h1>CipherNode</h1>
+        </div>
+      </div>
+
+      <section class="uid-card" aria-label="Your identifier">
+        <div class="uid-card-row">
+          <div>
+            <p class="eyebrow">Your UID</p>
+            <div class="uid-pill" id="localUid">UID: 1234-5678-9012</div>
+          </div>
+          <div class="uid-actions">
+            <button id="copyUidButton" type="button">Copy</button>
+            <button id="rotateUidButton" type="button" class="secondary-button">Rotate UID</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="start-chat-card" aria-label="Start a new chat">
+        <label class="search-field">
+          <span class="eyebrow">Start chat by UID</span>
+          <input id="peerUidInput" type="text" inputmode="numeric" placeholder="Enter recipient UID like 1234-5678-9012">
+        </label>
+        <button id="connectButton" type="button" class="start-chat-button" disabled>Connect</button>
+      </section>
+
+      <label class="search-field">
+        <span class="sr-only">Search conversations</span>
+        <input id="conversationSearch" type="search" placeholder="Search conversations">
+      </label>
+
+      <div class="conversation-list" id="conversationList" aria-label="Conversations"></div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">Active chat</p>
+          <h2 id="activeConversationTitle">No active conversation</h2>
+          <p class="subtle" id="activeConversationMeta">Enter a recipient UID to begin a secure chat</p>
+        </div>
+        <label class="toggle-wrap">
+          <span>Ephemeral Mode</span>
+          <input id="ephemeralToggle" type="checkbox">
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+      </header>
+
+      <section class="message-stream" id="messageStream" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <h3>Start a private conversation</h3>
+          <p>Copy your UID, share it, then enter the recipient UID above to open a chat.</p>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <button id="attachFileButton" type="button" class="attachment-button" aria-label="Upload file">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M16.5 6.5l-7.8 7.8a3 3 0 104.2 4.2l8.1-8.1a5 5 0 10-7.1-7.1l-8.1 8.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <input id="fileInput" type="file" accept="image/*,.pdf,.doc,.docx,.txt" hidden>
+        <textarea id="messageInput" rows="1" placeholder="Write an encrypted message"></textarea>
+        <button id="sendButton" type="button">Send</button>
+      </footer>
+    </main>
+  </div>
+
+  <template id="messageTemplate">
+    <article class="message-card">
+      <div class="message-meta">
+        <span class="message-sender"></span>
+        <time class="message-time"></time>
+      </div>
+      <div class="message-body"></div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
